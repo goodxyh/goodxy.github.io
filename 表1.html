@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical Studies Table - Enhanced Version</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9fc;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a5276 0%, #2e86c1 100%);
+            color: white;
+            padding: 25px 30px;
+            border-bottom: 1px solid #d6eaf8;
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            padding: 0 5px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1200px;
+        }
+        
+        thead {
+            background-color: #eaf2f8;
+        }
+        
+        thead th {
+            font-weight: 600;
+            text-align: center;
+            padding: 16px 10px;
+            border-bottom: 2px solid #d6eaf8;
+            color: #1a5276;
+        }
+        
+        .main-header {
+            background-color: #2e86c1;
+            color: white;
+            border-bottom: none;
+        }
+        
+        .sub-header {
+            background-color: #d6eaf8;
+            font-size: 0.9rem;
+        }
+        
+        tbody tr {
+            border-bottom: 1px solid #eef5fb;
+            transition: background-color 0.2s ease;
+        }
+        
+        tbody tr:hover {
+            background-color: #f0f8ff;
+        }
+        
+        tbody tr:nth-child(even) {
+            background-color: #f9fbfe;
+        }
+        
+        tbody tr:nth-child(even):hover {
+            background-color: #f0f8ff;
+        }
+        
+        td {
+            padding: 14px 10px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        
+        .study-title {
+            text-align: left;
+            font-weight: 600;
+            color: #1a5276;
+            min-width: 180px;
+        }
+        
+        .patient-type {
+            text-align: left;
+            min-width: 180px;
+            color: #555;
+        }
+        
+        .duration {
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        
+        .outcome-measures {
+            color: #1a5276;
+            font-weight: 500;
+        }
+        
+        .number {
+            font-family: 'Courier New', monospace;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        
+        .intervention {
+            text-align: left;
+            padding-left: 15px;
+            min-width: 200px;
+        }
+        
+        .dose-badge {
+            display: inline-block;
+            background-color: #e8f4fc;
+            color: #1a5276;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-right: 5px;
+        }
+        
+        .control-group {
+            color: #7d3c98;
+            font-weight: 500;
+        }
+        
+        .footnotes {
+            background-color: #f8f9fa;
+            border-top: 1px solid #eaeaea;
+            padding: 25px 30px;
+            border-radius: 0 0 12px 12px;
+        }
+        
+        .footnotes h3 {
+            color: #1a5276;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .footnotes ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .footnotes li {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .footnotes li:before {
+            content: "•";
+            color: #2e86c1;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .abbreviation {
+            background-color: #e8f4fc;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 0 3px;
+        }
+        
+        .dosing-schedule {
+            background-color: #f4ecf7;
+            border-left: 4px solid #7d3c98;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+        
+        .dosing-schedule h4 {
+            color: #7d3c98;
+            margin-bottom: 8px;
+        }
+        
+        sup {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+        
+        .outcome-symbols {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .symbol {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .acr20 {
+            background-color: #d5f4e6;
+            color: #27ae60;
+        }
+        
+        .safety {
+            background-color: #fdebd0;
+            color: #e67e22;
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 10px;
+            font-size: 0.85rem;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 20px 15px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .table-container {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Clinical Studies Data Summary</h1>
+            <p class="subtitle">Summary of Multiple Upadacitinib Clinical Studies (SELECT Program)</p>
+        </header>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th rowspan="2" class="main-header">Study Name</th>
+                        <th colspan="3" class="main-header">Number of Participants</th>
+                        <th colspan="3" class="main-header">Intervention</th>
+                        <th rowspan="2" class="main-header">Patient Population</th>
+                        <th rowspan="2" class="main-header">Treatment Duration</th>
+                        <th rowspan="2" class="main-header">Outcome Measures</th>
+                    </tr>
+                    <tr class="sub-header">
+                        <th>Group 1 (15mg)</th>
+                        <th>Group 2 (30mg)</th>
+                        <th>Control Group</th>
+                        <th>Group 1 (15mg)</th>
+                        <th>Group 2 (30mg)</th>
+                        <th>Control Group</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="study-title">SELECT-BEYOND</td>
+                        <td class="number">164</td>
+                        <td class="number">165</td>
+                        <td class="number">169</td>
+                        <td class="intervention"><span class="dose-badge">15mg</span>Upadacitinib qd</td>
+                        <td class="intervention"><span class="dose-badge">30mg</span>Upadacitinib qd</td>
+                        <td class="intervention control-group">Placebo</td>
+                        <td class="patient-type">MTX Inadequate Responders</td>
+                        <td class="duration">24 weeks</td>
+                        <td class="outcome-measures">
+                            <div class="outcome-symbols">
+                                <span class="symbol acr20" title="ACR20">①</span>
+                                <span class="symbol safety" title="Safety Measures">②</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="study-title">SELECT-EARLY</td>
+                        <td class="number">317</td>
+                        <td class="number">314</td>
+                        <td class="number">314</td>
+                        <td class="intervention"><span class="dose-badge">15mg</span>Upadacitinib qd</td>
+                        <td class="intervention"><span class="dose-badge">30mg</span>Upadacitinib qd</td>
+                        <td class="intervention control-group">csDMARDs</td>
+                        <td class="patient-type">Treatment-Naïve Patients</td>
+                        <td class="duration">24 weeks</td>
+                        <td class="outcome-measures">
+                            <div class="outcome-symbols">
+                                <span class="symbol safety" title="Safety Measures">②</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="study-title">Japan Substudy</td>
+                        <td class="number">27</td>
+                        <td class="number">28</td>
+                        <td class="number">28</td>
+                        <td class="intervention"><span class="dose-badge">15mg</span>Upadacitinib qd</td>
+                        <td class="intervention"><span class="dose-badge">30mg</span>Upadacitinib qd</td>
+                        <td class="intervention control-group">csDMARDs</td>
+                        <td class="patient-type">Treatment-Naïve Patients</td>
+                        <td class="duration">24 weeks</td>
+                        <td class="outcome-measures">
+                            <div class="outcome-symbols">
+                                <span class="symbol acr20" title="ACR20">①</span>
+                                <span class="symbol safety" title="Safety Measures">②</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="study-title">Upadacitinib vs Abatacept</td>
+                        <td class="number">303</td>
+                        <td class="number">/</td>
+                        <td class="number">309</td>
+                        <td class="intervention"><span class="dose-badge">15mg</span>Upadacitinib qd</td>
+                        <td class="intervention">/</td>
+                        <td class="intervention control-group">Abatacept</td>
+                        <td class="patient-type">Stable-dose MTX Therapy</td>
+                        <td class="duration">24 weeks</td>
+                        <td class="outcome-measures">
+                            <div class="outcome-symbols">
+                                <span class="symbol safety" title="Safety Measures">②</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="study-title">SELECT-COMPARE</td>
+                        <td class="number">662</td>
+                        <td class="number">/</td>
+                        <td class="number">652</td>
+                        <td class="intervention"><span class="dose-badge">15mg</span>Upadacitinib qd + MTX</td>
+                        <td class="intervention">/</td>
+                        <td class="intervention control-group">Placebo + csDMARDs</td>
+                        <td class="patient-type">MTX Inadequate Responders</td>
+                        <td class="duration">26 weeks</td>
+                        <td class="outcome-measures">
+                            <div class="outcome-symbols">
+                                <span class="symbol acr20" title="ACR20">①</span>
+                                <span class="symbol safety" title="Safety Measures">②</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="study-title">China Extension Study</td>
+                        <td class="number">169</td>
+                        <td class="number">/</td>
+                        <td class="number">169</td>
+                        <td class="intervention"><span class="dose-badge">15mg</span>Upadacitinib qd + MTX</td>
+                        <td class="intervention">/</td>
+                        <td class="intervention control-group">Placebo + csDMARDs</td>
+                        <td class="patient-type">MTX Inadequate Responders</td>
+                        <td class="duration">12 weeks</td>
+                        <td class="outcome-measures">
+                            <div class="outcome-symbols">
+                                <span class="symbol acr20" title="ACR20">①</span>
+                                <span class="symbol safety" title="Safety Measures">②</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="study-title">SELECT-MONOTHERAPY</td>
+                        <td class="number">217</td>
+                        <td class="number">215</td>
+                        <td class="number">216</td>
+                        <td class="intervention"><span class="dose-badge">15mg</span>Upadacitinib qd</td>
+                        <td class="intervention"><span class="dose-badge">30mg</span>Upadacitinib qd</td>
+                        <td class="intervention control-group">csDMARDs</td>
+                        <td class="patient-type">MTX Inadequate Responders</td>
+                        <td class="duration">14 weeks</td>
+                        <td class="outcome-measures">
+                            <div class="outcome-symbols">
+                                <span class="symbol acr20" title="ACR20">①</span>
+                                <span class="symbol safety" title="Safety Measures">②</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="study-title">SELECT-SUNRISE</td>
+                        <td class="number">49</td>
+                        <td class="number">50</td>
+                        <td class="number">49</td>
+                        <td class="intervention"><span class="dose-badge">15mg</span>Upadacitinib qd + MTX</td>
+                        <td class="intervention"><span class="dose-badge">30mg</span>Upadacitinib qd + MTX</td>
+                        <td class="intervention control-group">Placebo + csDMARDs</td>
+                        <td class="patient-type">MTX Inadequate Responders</td>
+                        <td class="duration">12 weeks</td>
+                        <td class="outcome-measures">
+                            <div class="outcome-symbols">
+                                <span class="symbol acr20" title="ACR20">①</span>
+                                <span class="symbol safety" title="Safety Measures">②</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="study-title">SELECT-NEXT</td>
+                        <td class="number">221</td>
+                        <td class="number">219</td>
+                        <td class="number">221</td>
+                        <td class="intervention"><span class="dose-badge">15mg</span>Upadacitinib qd + MTX</td>
+                        <td class="intervention"><span class="dose-badge">30mg</span>Upadacitinib qd + MTX</td>
+                        <td class="intervention control-group">Placebo + csDMARDs</td>
+                        <td class="patient-type">MTX Inadequate Responders</td>
+                        <td class="duration">12 weeks</td>
+                        <td class="outcome-measures">
+                            <div class="outcome-symbols">
+                                <span class="symbol acr20" title="ACR20">①</span>
+                                <span class="symbol safety" title="Safety Measures">②</span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <span class="symbol acr20">①</span>
+                <span>ACR20 Measure</span>
+            </div>
+            <div class="legend-item">
+                <span class="symbol safety">②</span>
+                <span>Safety Measures</span>
+            </div>
+        </div>
+        
+        <div class="footnotes">
+            <h3>Terminology and Explanations</h3>
+            <ul>
+                <li><sup>①</sup> <strong>ACR20</strong>: American College of Rheumatology 20% improvement criteria, a commonly used efficacy endpoint in rheumatoid arthritis clinical trials indicating at least 20% improvement in disease activity.</li>
+                <li><sup>②</sup> <strong>Safety Measures</strong>: Includes adverse event rates, laboratory abnormalities, serious adverse events, and other safety evaluation parameters.</li>
+                <li><span class="abbreviation">Upadacitinib</span>: A Janus kinase (JAK) inhibitor used for the treatment of rheumatoid arthritis and other autoimmune diseases.</li>
+                <li><span class="abbreviation">qd</span>: Once daily (quaque die).</li>
+                <li><span class="abbreviation">MTX</span>: Methotrexate.</li>
+                <li><span class="abbreviation">csDMARDs</span>: Conventional synthetic disease-modifying antirheumatic drugs, including methotrexate, sulfasalazine, hydroxychloroquine, etc.</li>
+                <li><span class="abbreviation">MTX Inadequate Responders</span>: Rheumatoid arthritis patients with inadequate response or intolerance to methotrexate therapy.</li>
+                <li><span class="abbreviation">Treatment-Naïve Patients</span>: Patients who have not received prior treatment for rheumatoid arthritis.</li>
+                <li><span class="abbreviation">/</span>: Indicates that this group was not included in the study or data not reported.</li>
+            </ul>
+            
+            <div class="dosing-schedule">
+                <h4>Abatacept Dosing Regimen</h4>
+                <p>Dose adjusted by body weight:</p>
+                <ul>
+                    <li>Weight &lt; 60 kg: 500 mg</li>
+                    <li>Weight 60-100 kg: 750 mg</li>
+                    <li>Weight &gt; 100 kg: 1000 mg</li>
+                </ul>
+                <p>Administered intravenously at: Day 1, Week 2, Week 4, Week 8, Week 12, Week 16, and Week 20.</p>
+            </div>
+            
+            <p style="margin-top: 15px; font-size: 0.9rem; color: #666;">
+                Note: All studies are randomized controlled trials. The data shown are baseline characteristics of each study group. For detailed study design and results, please refer to the original publications.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Add table row hover effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const rows = document.querySelectorAll('tbody tr');
+            
+            rows.forEach(row => {
+                row.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = '#e8f4fc';
+                });
+                
+                row.addEventListener('mouseleave', function() {
+                    const isEven = Array.from(rows).indexOf(this) % 2 === 1;
+                    this.style.backgroundColor = isEven ? '#f9fbfe' : '#ffffff';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
